@@ -1,0 +1,36 @@
+router:
+  host: "127.0.0.1"
+  port: 9000
+  workers: 1
+  request_timeout_sec: 600
+  max_inflight_per_backend: 128
+
+backends:
+  # 典型：1 GPU 1 后端；端口按 base-port 递增
+  host: "127.0.0.1"
+  base_port: 8001
+  gpus: "0"
+  # 既可填 HF repo id，也可填本地目录（相对路径会以项目根目录解析）
+  model: "Qwen/Qwen2.5-VL-7B-Instruct"
+  served_model_name: "served-model"
+
+  # vLLM 常用参数（可用 CLI 覆盖）
+  tensor_parallel_size: 1
+  gpu_memory_utilization: 0.90
+  max_model_len: 32768
+  max_num_batched_tokens: 8192
+  dtype: "bfloat16"
+  trust_remote_code: true
+  disable_log_requests: true
+  # 强烈建议默认开启：可绕开 torch.compile/torchdynamo 一类环境兼容问题（更稳）
+  enforce_eager: true
+  # 若环境里存在“坏掉的 flash_attn”，开启 shim 可避免 vLLM 因 import flash_attn 崩溃
+  enable_flash_attn_shim: true
+
+keepalive:
+  enabled: false
+  interval_sec: 2.0
+  concurrency: 8
+  max_tokens: 32
+  prompt: "ping"
+

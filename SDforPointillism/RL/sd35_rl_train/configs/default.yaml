@@ -1,0 +1,69 @@
+# 路径
+base_model_path: "./models/sd35"
+train_prompts_path: "../RL_dataset/csv/synthetic_captions.train.csv"
+eval_prompts_path: "../RL_dataset/csv/synthetic_captions.val.csv"
+output_dir: "./outputs/run_001"
+resume_from: ""
+
+# reward 服务
+vlm_endpoint: "http://127.0.0.1:9000/judge"
+clip_endpoint: "http://127.0.0.1:18080"
+vlm_model: "served-model"
+reward_timeout_sec: 30
+reward_max_retry: 3
+reward_retry_backoff_sec: 2.0
+reward_max_concurrency: 32
+enable_reward_cache: true
+vlm_max_tokens: 2048
+
+# rollout
+group_size: 4
+rollout_seed_batch_size: 4
+num_inference_steps: 30
+rollout_guidance_scale: 3.0
+train_guidance_scale: 2.0
+height: 1024
+width: 1024
+scheduler_name: "flowmatch_euler"
+save_trajectory_latents: true
+
+# 训练
+trainable_mode: "lora"
+num_epochs: 2
+train_batch_size: 1
+micro_batch_size: 1
+grad_accum_steps: 2
+group_accum_mode: true
+learning_rate: 1.0e-4
+weight_decay: 0.0
+max_grad_norm: 1.0
+clip_eps: 0.2
+beta_kl: 0.01
+old_policy_update_interval: 100
+
+# reward 权重（固定默认）
+reward_w_slot: 0.45
+reward_w_clip: 0.20
+reward_w_style: 0.20
+reward_w_artifact: 0.15
+
+# eval / save
+eval_every_steps: 10
+save_every_steps: 10
+log_every_steps: 1
+step_progress_log_every_sec: 0
+max_checkpoints_to_keep: 20
+eval_num_seeds: 2
+eval_seed_list: ""   # 可选：用逗号分隔的固定 seed 列表（优先于 eval_num_seeds）
+
+# 显存与并行
+mixed_precision: "bf16"   # "no" | "fp16" | "bf16"
+gradient_checkpointing: false
+enable_xformers: true
+offload_old_policy: true
+ddp: true
+
+# 其它
+seed: 42
+max_sequence_length: 512
+log_surrogate_sigma: 1.0   # surrogate 分布的固定 sigma（用于 logprob/KL，越大越平滑）

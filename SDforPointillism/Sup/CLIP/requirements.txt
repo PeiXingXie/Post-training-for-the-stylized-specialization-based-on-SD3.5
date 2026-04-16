@@ -1,0 +1,14 @@
+pillow>=10.0.0
+numpy>=1.24.0
+
+# Model + tokenization
+open_clip_torch>=2.24.0
+
+# Optional: HTTP serving
+fastapi>=0.110.0
+uvicorn>=0.27.0
+pydantic>=2.6.0
+
+# NOTE:
+# torch/torchvision are intentionally not pinned here because CUDA wheels
+# depend on your driver/CUDA runtime. Install them in a way that matches your environment.

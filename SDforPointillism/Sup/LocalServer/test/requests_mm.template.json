@@ -1,0 +1,23 @@
+{
+  "model": "Qwen3-VL-8B-Instruct",
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "请描述这张图片的主要内容，并给出 3 个关键词。"
+        },
+        {
+          "type": "image_url",
+          "image_url": {
+            "url": "__FILL_BY_SCRIPT__"
+          }
+        }
+      ]
+    }
+  ],
+  "max_tokens": 256,
+  "temperature": 0
+}
+

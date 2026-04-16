@@ -1,0 +1,27 @@
+provider: andes_gateway
+
+# Base host for the image generation gateway. The code will enforce suffix "/image/v1/generations".
+# Recommended env vars:
+# - IMAGE_API_BASE_URL / IMAGE_API_APP_ID / IMAGE_API_SECRET_KEY
+# Legacy env vars are supported as fallback.
+base_url: "${ENV:IMAGE_API_BASE_URL|SAMPLE_EXPAND_BASE_URL|ANDES_BASE_URL}"
+endpoint_path: "/image/v1/generations"
+
+auth:
+  app_id: "${ENV:IMAGE_API_APP_ID|ANDES_APP_ID}"
+  secret_key: "${ENV:IMAGE_API_SECRET_KEY|ANDES_SECRET_KEY}"
+
+request_defaults:
+  model: "gpt-image-1"
+  # NOTE: size is enforced to 1024x1024 in code, config is just for readability.
+  size: "1024x1024"
+  num: 1
+  # requirement: gpt-image-1 must use quality=high
+  quality: "high"
+
+retry:
+  timeout_sec: 300
+  max_retries: 3
+  retry_delay_sec: 3.0
+  rate_limit_delay_sec: 10.0
+

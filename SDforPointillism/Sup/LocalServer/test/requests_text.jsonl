@@ -1,0 +1,5 @@
+{"model":"Qwen3-VL-8B-Instruct","messages":[{"role":"user","content":"请用一句话解释什么是并发调用。"}],"max_tokens":128,"temperature":0}
+{"model":"Qwen3-VL-8B-Instruct","messages":[{"role":"user","content":"给我一个 3 步的本地模型服务健康检查清单。"}],"max_tokens":128,"temperature":0}
+{"model":"Qwen3-VL-8B-Instruct","messages":[{"role":"user","content":"把下面英文翻译成中文：The quick brown fox jumps over the lazy dog."}],"max_tokens":128,"temperature":0}
+{"model":"Qwen3-VL-8B-Instruct","messages":[{"role":"user","content":"输出一个 JSON，包含字段 ok=true 与当前时间(任意格式)。"}],"max_tokens":128,"temperature":0}
+
